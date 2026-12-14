@@ -1,0 +1,42 @@
+group: data_warehouse_agua_muestra
+
+-- Muestra reducida del esquema en estrella (data_warehouse, CDMX 2019)
+-- para verificar en RelaX las expresiones de Q1, Q2 y Q3 de consultas_asignado.md.
+
+dim_tiempo = {
+    id_tiempo:number, anio:number, bimestre:number
+    52, 2019, 1
+    79, 2019, 2
+    102, 2019, 2
+    136, 2019, 3
+    156, 2019, 3
+}
+
+dim_ubicacion = {
+    id_ubicacion:number, alcaldia:string, colonia:string
+    1, 'CUAUHTEMOC', 'ROMA NORTE'
+    2, 'MIGUEL HIDALGO', 'POLANCO'
+    3, 'BENITO JUAREZ', 'DEL VALLE'
+    4, 'MILPA ALTA', 'VILLA MILPA ALTA'
+}
+
+fact_clima = {
+    id_tiempo:number, temp_promedio:number, temp_maxima:number, temp_minima:number, lluvia_total:number
+    52, 16.2, 30.4, 8.5, 0.0
+    79, 19.4, 31.6, 11.2, 0.0
+    102, 18.9, 30.8, 10.5, 2.5
+    136, 19.8, 29.9, 12.1, 4.0
+    156, 20.5, 31.7, 13.0, 1.2
+}
+
+fact_consumo_agua = {
+    id_tiempo:number, id_ubicacion:number, consumo_total:number
+    52, 1, 12500.50
+    52, 2, 10200.00
+    79, 1, 15400.25
+    79, 2, 11800.75
+    102, 3, 9600.00
+    102, 4, 420.50
+    136, 1, 14900.00
+    156, 3, 10100.00
+}
